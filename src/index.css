@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RAG AI Platform Design System
+   Premium SaaS aesthetic: Indigo / Purple / Emerald
+   All colors HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 240 20% 99%;
+    --foreground: 240 10% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 8%;
+
+    --primary: 240 80% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 250 90% 70%;
+
+    --secondary: 270 70% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 160 70% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 240 10% 96%;
+    --muted-foreground: 240 5% 45%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 10% 92%;
+    --input: 240 10% 92%;
+    --ring: 240 80% 60%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(240 80% 60%), hsl(270 80% 65%));
+    --gradient-hero: linear-gradient(135deg, hsl(240 80% 60% / 0.15), hsl(270 80% 65% / 0.1) 50%, hsl(160 70% 45% / 0.08));
+    --gradient-mesh: radial-gradient(at 20% 20%, hsl(240 80% 60% / 0.25) 0px, transparent 50%),
+                     radial-gradient(at 80% 30%, hsl(270 80% 65% / 0.2) 0px, transparent 50%),
+                     radial-gradient(at 60% 80%, hsl(160 70% 45% / 0.15) 0px, transparent 50%);
+    --gradient-text: linear-gradient(135deg, hsl(240 80% 50%), hsl(270 80% 60%) 50%, hsl(240 80% 50%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsl(240 10% 10% / 0.04);
+    --shadow-md: 0 4px 12px hsl(240 10% 10% / 0.06), 0 2px 4px hsl(240 10% 10% / 0.04);
+    --shadow-lg: 0 10px 40px hsl(240 10% 10% / 0.08), 0 4px 12px hsl(240 10% 10% / 0.04);
+    --shadow-xl: 0 20px 60px hsl(240 10% 10% / 0.12), 0 8px 20px hsl(240 10% 10% / 0.06);
+    --shadow-glow: 0 0 40px hsl(240 80% 60% / 0.3);
+    --shadow-glow-strong: 0 0 60px hsl(240 80% 60% / 0.45), 0 0 30px hsl(270 80% 65% / 0.3);
+
+    --transition-base: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 240 15% 98%;
+    --sidebar-foreground: 240 10% 20%;
+    --sidebar-primary: 240 80% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 10% 94%;
+    --sidebar-accent-foreground: 240 10% 15%;
+    --sidebar-border: 240 10% 92%;
+    --sidebar-ring: 240 80% 60%;
+  }
+
+  .dark {
+    --background: 240 15% 6%;
+    --foreground: 240 10% 96%;
+
+    --card: 240 15% 9%;
+    --card-foreground: 240 10% 96%;
+
+    --popover: 240 15% 9%;
+    --popover-foreground: 240 10% 96%;
+
+    --primary: 240 90% 70%;
+    --primary-foreground: 240 15% 8%;
+    --primary-glow: 260 95% 75%;
+
+    --secondary: 270 80% 70%;
+    --secondary-foreground: 240 15% 8%;
+
+    --accent: 160 80% 55%;
+    --accent-foreground: 240 15% 8%;
+
+    --muted: 240 12% 14%;
+    --muted-foreground: 240 8% 65%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 12% 16%;
+    --input: 240 12% 16%;
+    --ring: 240 90% 70%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(240 90% 65%), hsl(270 90% 70%));
+    --gradient-hero: linear-gradient(135deg, hsl(240 90% 60% / 0.2), hsl(270 90% 65% / 0.15) 50%, hsl(160 80% 50% / 0.1));
+    --gradient-mesh: radial-gradient(at 20% 20%, hsl(240 90% 60% / 0.3) 0px, transparent 50%),
+                     radial-gradient(at 80% 30%, hsl(270 90% 65% / 0.25) 0px, transparent 50%),
+                     radial-gradient(at 60% 80%, hsl(160 80% 50% / 0.2) 0px, transparent 50%);
+    --gradient-text: linear-gradient(135deg, hsl(240 95% 80%), hsl(270 95% 80%) 50%, hsl(240 95% 80%));
+
+    --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 12px hsl(0 0% 0% / 0.35), 0 2px 4px hsl(0 0% 0% / 0.2);
+    --shadow-lg: 0 10px 40px hsl(0 0% 0% / 0.4), 0 4px 12px hsl(0 0% 0% / 0.2);
+    --shadow-xl: 0 20px 60px hsl(0 0% 0% / 0.5), 0 8px 20px hsl(0 0% 0% / 0.3);
+    --shadow-glow: 0 0 50px hsl(240 90% 65% / 0.4);
+    --shadow-glow-strong: 0 0 80px hsl(240 90% 65% / 0.5), 0 0 40px hsl(270 90% 70% / 0.4);
+
+    --sidebar-background: 240 15% 7%;
+    --sidebar-foreground: 240 10% 85%;
+    --sidebar-primary: 240 90% 70%;
+    --sidebar-primary-foreground: 240 15% 8%;
+    --sidebar-accent: 240 12% 12%;
+    --sidebar-accent-foreground: 240 10% 96%;
+    --sidebar-border: 240 12% 14%;
+    --sidebar-ring: 240 90% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-text);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-mesh {
+    background: var(--gradient-mesh);
+  }
+
+  .glass {
+    @apply bg-background/60 backdrop-blur-xl border border-border/50;
+  }
+
+  .glass-strong {
+    @apply bg-background/80 backdrop-blur-2xl border border-border/60;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .shadow-premium {
+    box-shadow: var(--shadow-xl);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-glow-strong {
+    box-shadow: var(--shadow-glow-strong);
+  }
+
+  .grid-pattern {
+    background-image: linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+                      linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 80%);
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-elegant;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+}
